@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book World | Read, Buy, Sell & Exchange</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #222;
+}
+
+header {
+    background: #182848;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #263d69;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+.hero {
+    background: linear-gradient(120deg,#283c86,#45a247);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+button {
+    background: #ffb703;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+button:hover {
+    background: #fb8500;
+}
+
+section {
+    padding: 35px 5%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #182848;
+}
+
+.search {
+    text-align: center;
+    margin: 20px;
+}
+
+.search input {
+    width: 80%;
+    max-width: 450px;
+    padding: 13px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px #ddd;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.category:hover {
+    background: #dce9ff;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 22px;
+}
+
+.book-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.book-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #f0f0f0;
+    border-radius: 8px;
+}
+
+.book-card h3 {
+    margin: 12px 0;
+    color: #263d69;
+}
+
+.book-card p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+form {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.steps {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    line-height: 2;
+    max-width: 850px;
+    margin: auto;
+}
+
+footer {
+    background: #182848;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+}
+
+footer a {
+    color: #ffd166;
+}
+
+#message {
+    text-align: center;
+    color: green;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 BOOK WORLD</h1>
+    <p>Your Books, Your Knowledge, Your World!</p>
+    <p>Read | Buy | Sell | Exchange | Listen</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#books">All Books</a>
+    <a href="#audio">Audio Books</a>
+    <a href="#upload">Upload Book</a>
+    <a href="#guide">How It Works</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to Book World 🌍</h2>
+    <p>Discover books, share knowledge and connect with book lovers.</p>
+    <p>Find your favourite books at affordable prices.</p>
+    <button onclick="document.getElementById('books').scrollIntoView()">
+        Explore Books
+    </button>
+    <button onclick="document.getElementById('upload').scrollIntoView()">
+        Upload Your Book
+    </button>
+</div>
+
+<section id="categories">
+    <h2>📖 Book Categories</h2>
+
+    <div class="categories">
+        <div class="category" onclick="filterBooks('Engineering')">🎓 Engineering</div>
+        <div class="category" onclick="filterBooks('Competitive')">📝 Competitive</div>
+        <div class="category" onclick="filterBooks('Children')">🧒 Children</div>
+        <div class="category" onclick="filterBooks('Stories')">📚 Stories</div>
+        <div class="category" onclick="filterBooks('Novels')">📕 Novels</div>
+        <div class="category" onclick="filterBooks('Drawing')">🎨 Drawing</div>
+        <div class="category" onclick="filterBooks('Telugu')">తెలుగు Stories</div>
+        <div class="category" onclick="filterBooks('All')">🌍 All Books</div>
+    </div>
+</section>
+
+<section id="books">
+    <h2>📚 Explore Available Books</h2>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search book name or category..."
+        oninput="searchBooks()">
+    </div>
+
+    <div class="books" id="bookList"></div>
+</section>
+
+<section id="audio">
+    <h2>🎧 Audio Books</h2>
+    <div class="books">
+
+        <div class="book-card">
+            <img src="https://placehold.co/300x220/e8d9c5/333?text=English+Stories" alt="English stories">
+            <h3>English Story Audio</h3>
+            <p>Listen to interesting English stories.</p>
+            <audio controls>
+                <source src="" type="audio/mpeg">
+                Audio file not added yet.
+            </audio>
+        </div>
+
+        <div class="book-card">
+            <img src="https://placehold.co/300x220/f5d6d6/333?text=Telugu+Stories" alt="Telugu stories">
+            <h3>Telugu Story Audio</h3>
+            <p>తెలుగు కథలు వినండి.</p>
+            <audio controls>
+                <source src="" type="audio/mpeg">
+                Audio file not added yet.
+            </audio>
+        </div>
+
+    </div>
+    <p style="text-align:center;margin-top:15px">
+        Audio files can be added by uploading MP3 files.
+    </p>
+</section>
+
+<section id="upload">
+    <h2>📤 Upload Your Book</h2>
+
+    <form id="uploadForm">
+        <input type="text" id="bookName"
+        placeholder="Enter Book Name" required>
+
+        <input type="text" id="author"
+        placeholder="Author Name" required>
+
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option>Engineering</option>
+            <option>Competitive</option>
+            <option>Children</option>
+            <option>Stories</option>
+            <option>Novels</option>
+            <option>Drawing</option>
+            <option>Telugu</option>
+        </select>
+
+        <textarea id="description"
+        placeholder="Book Description" required></textarea>
+
+        <input type="number" id="price"
+        placeholder="Book Price in ₹" min="0" required>
+
+        <select id="type">
+            <option>For Sale</option>
+            <option>For Exchange</option>
+            <option>For Free Reading</option>
+        </select>
+
+        <input type="text" id="location"
+        placeholder="Your Location" required>
+
+        <input type="tel" id="phone"
+        placeholder="Contact Number" required>
+
+        <input type="email" id="email"
+        placeholder="Email Address" required>
+
+        <label>Upload Book Cover:</label>
+        <input type="file" id="cover" accept="image/*">
+
+        <label>Upload Audio (Optional):</label>
+        <input type="file" id="audioFile" accept="audio/*">
+
+        <button type="submit">Upload Book</button>
+        <p id="message"></p>
+    </form>
+</section>
+
+<section id="guide">
+    <h2>💡 How to Use Book World</h2>
+
+    <div class="steps">
+        <h3>📤 How to Upload a Book</h3>
+        1. Open the Upload Book section.<br>
+        2. Enter the book name and author.<br>
+        3. Select the book category.<br>
+        4. Add book description and price.<br>
+        5. Enter your location and contact details.<br>
+        6. Upload the book cover image.<br>
+        7. Click Upload Book.<br><br>
+
+        <h3>🛒 How to Buy a Book</h3>
+        1. Open All Books.<br>
+        2. Search for your required book.<br>
+        3. Check the price and description.<br>
+        4. Check the seller's location and status.<br>
+        5. Click Contact Seller.<br>
+        6. Contact the seller through phone or email.<br>
+        7. Discuss payment and delivery directly.<br><br>
+
+        <h3>🔄 How to Exchange Books</h3>
+        1. Find a book marked For Exchange.<br>
+        2. Contact the book owner.<br>
+        3. Discuss which book you can exchange.<br>
+        4. Agree on the exchange and delivery method.
+    </div>
+</section>
+
+<section id="contact">
+    <h2>📞 Contact Book World</h2>
+    <div class="steps">
+        <p><b>Website:</b> Book World</p>
+        <p><b>Email:</b> bookworld@example.com</p>
+        <p><b>Contact:</b> Add your phone number</p>
+        <p><b>Location:</b> Add your city</p>
+        <p>For book information, buying, selling and exchange,
+        contact the respective book owner.</p>
+    </div>
+</section>
+
+<footer>
+    <h2 style="color:white">📚 BOOK WORLD</h2>
+    <p>Read More | Learn More | Share More</p>
+    <p>© 2026 Book World. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let books = [
+{
+name:"Engineering Mathematics",
+author:"B.S. Grewal",
+category:"Engineering",
+description:"Mathematics reference for engineering students.",
+price:350,
+type:"For Sale",
+location:"Kadapa",
+phone:"9876543210",
+email:"seller@example.com",
+cover:"https://placehold.co/300x400/263d69/ffffff?text=Engineering+Maths"
+},
+{
+name:"Python Programming",
+author:"Beginner Guide",
+category:"Engineering",
+description:"Learn Python programming from basics.",
+price:250,
+type:"For Sale",
+location:"Hyderabad",
+phone:"9876543211",
+email:"python@example.com",
+cover:"https://placehold.co/300x400/306998/ffffff?text=Python+Programming"
+},
+{
+name:"Aptitude Preparation",
+author:"Competition Guide",
+category:"Competitive",
+description:"Practice reasoning and aptitude questions.",
+price:200,
+type:"For Exchange",
+location:"Kadapa",
+phone:"9876543212",
+email:"aptitude@example.com",
+cover:"https://placehold.co/300x400/ef8354/ffffff?text=Aptitude"
+},
+{
+name:"Children's Stories",
+author:"Story Collection",
+category:"Children",
+description:"Fun and educational stories for children.",
+price:100,
+type:"For Sale",
+location:"Bangalore",
+phone:"9876543213",
+email:"kids@example.com",
+cover:"https://placehold.co/300x400/ffcc66/333333?text=Kids+Stories"
+},
+{
+name:"Moral Stories",
+author:"Story World",
+category:"Stories",
+description:"Beautiful stories with good morals.",
+price:120,
+type:"For Free Reading",
+location:"Kadapa",
+phone:"9876543214",
+email:"stories@example.com",
+cover:"https://placehold.co/300x400/65a765/ffffff?text=Moral+Stories"
+},
+{
+name:"The Secret Garden",
+author:"Frances Hodgson Burnett",
+category:"Novels",
+description:"A classic novel about friendship and discovery.",
+price:180,
+type:"For Sale",
+location:"Chennai",
+phone:"9876543215",
+email:"novels@example.com",
+cover:"https://placehold.co/300x400/80558c/ffffff?text=The+Secret+Garden"
+},
+{
+name:"Drawing for Beginners",
+author:"Art Guide",
+category:"Drawing",
+description:"Learn drawing and sketching techniques.",
+price:150,
+type:"For Sale",
+location:"Kadapa",
+phone:"9876543216",
+email:"drawing@example.com",
+cover:"https://placehold.co/300x400/f28c28/ffffff?text=Drawing+Book"
+},
+{
+name:"తెలుగు కథలు",
+author:"తెలుగు కథల ప్రపంచం",
+category:"Telugu",
+description:"పిల్లలు మరియు పెద్దల కోసం మంచి తెలుగు కథలు.",
+price:100,
+type:"For Exchange",
+location:"Andhra Pradesh",
+phone:"9876543217",
+email:"telugu@example.com",
+cover:"https://placehold.co/300x400/ae5260/ffffff?text=Telugu+Stories"
+}
+];
+
+function saveBooks() {
+    localStorage.setItem("bookWorldBooks", JSON.stringify(books));
+}
+
+const saved = localStorage.getItem("bookWorldBooks");
+if(saved) {
+    books = JSON.parse(saved);
+}
+
+function displayBooks(data) {
+    const list = document.getElementById("bookList");
+    list.innerHTML = "";
+
+    if(data.length === 0) {
+        list.innerHTML = "<p>No books found.</p>";
+        return;
+    }
+
+    data.forEach(book => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const img = document.createElement("img");
+        img.src = book.cover;
+        img.alt = book.name;
+
+        const title = document.createElement("h3");
+        title.textContent = book.name;
+
+        const details = document.createElement("div");
+        details.innerHTML = `
+            <p><b>Author:</b> ${escapeHTML(book.author)}</p>
+            <p>${escapeHTML(book.description)}</p>
+            <p><b>Category:</b> ${escapeHTML(book.category)}</p>
+            <p><b>Price:</b> ₹${Number(book.price)}</p>
+            <p><b>Location:</b> ${escapeHTML(book.location)}</p>
+            <p><b>Status:</b> <span class="status">${escapeHTML(book.type)}</span></p>
+        `;
+
+        const contact = document.createElement("a");
+        contact.href = "tel:" + book.phone;
+        contact.textContent = "Contact Seller";
+
+        const mail = document.createElement("a");
+        mail.href = "mailto:" + book.email;
+        mail.textContent = "Email Seller";
+
+        const read = document.createElement("button");
+        read.textContent = "Read Details";
+        read.onclick = () => alert(book.name + "\n\n" + book.description);
+
+        card.append(img, title, details, contact, document.createTextNode(" | "), mail, read);
+        list.appendChild(card);
+    });
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
+
+function filterBooks(category) {
+    displayBooks(category === "All" ? books :
+        books.filter(book => book.category === category));
+}
+
+function searchBooks() {
+    const value = document.getElementById("searchInput").value.toLowerCase();
+    displayBooks(books.filter(book =>
+        (book.name + " " + book.category + " " + book.author)
+        .toLowerCase().includes(value)
+    ));
+}
+
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const coverFile = document.getElementById("cover").files[0];
+    const audioFile = document.getElementById("audioFile").files[0];
+
+    const newBook = {
+        name:document.getElementById("bookName").value,
+        author:document.getElementById("author").value,
+        category:document.getElementById("category").value,
+        description:document.getElementById("description").value,
+        price:Number(document.getElementById("price").value),
+        type:document.getElementById("type").value,
+        location:document.getElementById("location").value,
+        phone:document.getElementById("phone").value,
+        email:document.getElementById("email").value,
+        cover:coverFile ? URL.createObjectURL(coverFile) :
+            "https://placehold.co/300x400?text=New+Book",
+        audio:audioFile ? audioFile.name : ""
+    };
+
+    books.push(newBook);
+    saveBooks();
+    displayBooks(books);
+
+    document.getElementById("message").textContent =
+        "Book added successfully!";
+
+    this.reset();
+});
+
+displayBooks(books);
+
+</script>
+
+</body>
+</html>
